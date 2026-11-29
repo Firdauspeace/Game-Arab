@@ -1,0 +1,17 @@
+{
+  "name": "Jom Arab! — Game Bahasa Arab",
+  "short_name": "Jom Arab!",
+  "description": "Game Bahasa Arab untuk kanak-kanak 8–12 tahun: 12 pulau topik, 15 level setiap satu.",
+  "lang": "ms",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#8CE1FF",
+  "theme_color": "#2BB8DE",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

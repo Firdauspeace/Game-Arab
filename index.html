@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jom Arab!</title>
+<meta name="description" content="Game Bahasa Arab untuk kanak-kanak 8–12 tahun: 12 pulau topik, 15 level setiap satu.">
+<meta name="theme-color" content="#2BB8DE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jom Arab!">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=9">
+</head>
+<body>
+<canvas id="world" aria-hidden="true"></canvas>
+
+<div class="app intro" id="app">
+
+  <!-- ============ SELAMAT DATANG / PILIH PEMAIN ============ -->
+  <section class="screen active" id="s-welcome">
+    <div class="sky-window"></div>
+    <div class="logo">
+      <h1>Jom <span>Arab!</span></h1>
+      <div class="tag ar" lang="ar">هَيَّا نَتَعَلَّمُ العَرَبِيَّةَ</div>
+    </div>
+    <div class="card welcome-card">
+      <div id="players-wrap">
+        <h2>Siapa yang nak main? 🙋</h2>
+        <div class="players" id="players"></div>
+        <div class="divider">atau pemain baru</div>
+      </div>
+      <h2 id="new-title">Siapa nama kamu? ✏️</h2>
+      <input class="name-input" id="name" maxlength="14" placeholder="Taip nama di sini" autocomplete="off" aria-label="Nama pemain">
+      <div class="avatars" id="avatars" role="radiogroup" aria-label="Pilih watak"></div>
+      <button class="btn mint block" id="btn-create">Jom Main! 🚀</button>
+      <div class="hint">💾 Kemajuan disimpan dalam telefon ini</div>
+      <button class="btn white block" id="btn-install" hidden style="margin-top:12px">📲 Pasang game di telefon</button>
+    </div>
+  </section>
+
+  <!-- ============ PETA UTAMA ============ -->
+  <section class="screen" id="s-home">
+    <header class="topbar">
+      <button class="me" id="me-btn" aria-label="Tukar pemain">
+        <div class="avatar" id="me-av">🐪</div>
+        <div style="min-width:0;text-align:left">
+          <div class="nm" id="me-name">Pemain</div>
+          <div class="sub">🏆 <span id="me-score">0</span> · ⭐ <span id="me-stars">0</span></div>
+        </div>
+      </button>
+      <button class="icon-btn" id="tg-music" aria-label="Muzik latar">🎵</button>
+      <button class="icon-btn" id="tg-sfx" aria-label="Kesan bunyi">🔊</button>
+    </header>
+
+    <div class="home-sky">
+      <div class="greet" id="greet"></div>
+    </div>
+
+    <button class="card continue" id="continue"></button>
+
+    <div class="section-title"><h2>🏝️ Pulau Topik</h2><span id="home-prog"></span></div>
+    <div class="cats stagger" id="cats"></div>
+  </section>
+
+  <!-- ============ SENARAI 15 LEVEL ============ -->
+  <section class="screen" id="s-levels">
+    <div class="lv-head">
+      <button class="icon-btn" id="lv-back" aria-label="Kembali">⬅️</button>
+      <div class="lv-title" id="lv-title"></div>
+    </div>
+    <div class="lv-sky"></div>
+    <div class="path" id="path"></div>
+  </section>
+
+  <!-- ============ PERMAINAN ============ -->
+  <section class="screen" id="s-game">
+    <div class="hud">
+      <button class="icon-btn" id="quit" aria-label="Keluar">✖️</button>
+      <div class="progress"><i id="bar"></i></div>
+      <div class="hearts" id="hearts"></div>
+    </div>
+    <div class="hud2">
+      <div class="pill lvl" id="g-lvl">Level 1</div>
+      <div class="pill score">🏆 <b id="g-score">0</b></div>
+      <div class="pill combo" id="g-combo" hidden>🔥 x<span id="g-combo-n">2</span></div>
+      <div class="timer hide" id="timer">
+        <svg viewBox="0 0 48 48"><circle class="bg" cx="24" cy="24" r="20"/><circle class="fg" id="timer-fg" cx="24" cy="24" r="20" stroke-dasharray="125.66" stroke-dashoffset="0"/></svg>
+        <b id="timer-n">20</b>
+      </div>
+    </div>
+    <div class="qcard" id="qcard"></div>
+    <div class="answers" id="answers"></div>
+  </section>
+
+  <!-- ============ KEPUTUSAN ============ -->
+  <section class="screen" id="s-result">
+    <div class="card result" id="result"></div>
+  </section>
+
+  <!-- ============ KAMUS ============ -->
+  <section class="screen" id="s-kamus">
+    <div class="section-title" style="margin-top:4px"><h2>📖 Kamus Saya</h2><span>Arab ↔ Melayu</span></div>
+    <div class="tabs" id="tabs"></div>
+    <div class="words stagger" id="words"></div>
+  </section>
+
+  <!-- ============ PAPAN SKOR ============ -->
+  <section class="screen" id="s-skor">
+    <div class="section-title" style="margin-top:4px"><h2>🏆 Papan Skor</h2><span id="skor-n"></span></div>
+    <div class="mystats" id="mystats"></div>
+    <div class="board stagger" id="board"></div>
+    <button class="btn white block" id="btn-switch">👥 Tukar / Tambah Pemain</button>
+  </section>
+
+  <!-- ============ LENCANA ============ -->
+  <section class="screen" id="s-lencana">
+    <div class="section-title" style="margin-top:4px"><h2>🏅 Lencana</h2><span id="bdg-count"></span></div>
+    <div class="badges stagger" id="badges"></div>
+  </section>
+
+  <nav class="nav" aria-label="Menu utama">
+    <button data-go="home" class="on"><span class="ni">🏝️</span>Pulau</button>
+    <button data-go="kamus"><span class="ni">📖</span>Kamus</button>
+    <button data-go="skor"><span class="ni">🏆</span>Skor</button>
+    <button data-go="lencana"><span class="ni">🏅</span>Lencana</button>
+  </nav>
+</div>
+
+<div class="sheet" id="sheet" aria-live="polite">
+  <div class="big" id="sh-ico">🎉</div>
+  <div class="msg"><b id="sh-title">Betul!</b><span id="sh-sub"></span></div>
+  <button class="btn" id="sh-btn">Teruskan ➜</button>
+</div>
+
+<div class="modal-bg" id="modal"><div class="modal" id="modal-box" role="dialog" aria-modal="true"></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/data.js?v=9"></script>
+<script src="js/music.js?v=9"></script>
+<script src="js/world3d.js?v=10"></script>
+<script src="js/game.js?v=9"></script>
+</body>
+</html>

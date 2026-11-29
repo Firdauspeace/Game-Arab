@@ -20,3 +20,9 @@ python -m http.server 8767
 kemudian buka http://localhost:8767
 
 Di PC: kekunci **1–4** pilih jawapan, **Enter** teruskan, **Esc** keluar.
+
+## Statistik
+
+Buka `statistik.html` (contoh: https://firdauspeace.github.io/Game-Arab/statistik.html) untuk melihat
+berapa peranti yang membuka game, berapa kali dipasang, level dimain dan topik paling popular.
+Kiraan tanpa nama sahaja — tiada nama atau data peribadi pemain dihantar.

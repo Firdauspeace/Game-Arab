@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Statistik Jom Arab</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="icons/icon-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#2B2D42;--soft:#6B6F8A;--line:#D6DCEB;--grape:#9B7BFF;--mint:#2EC4B6;--peach:#FF9F5A;--coral:#FF6B6B;--sun:#FFD23F;--sky:#5BC0EB;--leaf:#7ED957}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Baloo Bhaijaan 2','Segoe UI',system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#6CCBFA 0%,#BDEBFF 55%,#E6F8FF 100%);background-attachment:fixed;min-height:100vh}
+  main{max-width:960px;margin:0 auto;padding:20px 16px 40px}
+  header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  header img{width:56px;height:56px;border-radius:16px;box-shadow:0 5px 0 rgba(0,0,0,.08)}
+  h1{margin:0;font-size:30px;line-height:1;color:#fff;text-shadow:0 3px 0 rgba(0,60,110,.25)}
+  header p{margin:2px 0 0;font-weight:700;color:#1d5a7a}
+  header .sp{flex:1}
+  button{font-family:inherit;font-weight:800;font-size:16px;border:0;border-radius:16px;padding:10px 16px;background:#fff;box-shadow:0 5px 0 var(--line);cursor:pointer}
+  button:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-top:18px}
+  .card{background:#fff;border-radius:24px;box-shadow:0 6px 0 var(--line);padding:16px}
+  .stat .ico{font-size:30px;line-height:1}
+  .stat b{display:block;font-size:40px;line-height:1.1;font-variant-numeric:tabular-nums}
+  .stat small{font-weight:700;color:var(--soft);font-size:15px}
+  .stat i{display:block;font-style:normal;font-size:13px;color:var(--soft);font-weight:600;margin-top:2px}
+  h2{margin:26px 4px 10px;font-size:22px;text-shadow:0 2px 0 rgba(255,255,255,.7)}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:720px){.two{grid-template-columns:1fr}}
+  .row{display:grid;grid-template-columns:110px 1fr 54px;align-items:center;gap:10px;margin:8px 0;font-weight:700}
+  .row .bar{height:16px;border-radius:9px;background:#EEF1F8;overflow:hidden}
+  .row .bar i{display:block;height:100%;border-radius:9px;width:0;transition:width .6s cubic-bezier(.3,1.2,.6,1)}
+  .row .n{text-align:right;font-variant-numeric:tabular-nums}
+  .days{display:flex;align-items:flex-end;gap:8px;height:150px;padding-top:10px}
+  .day{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end;font-size:13px;font-weight:700;color:var(--soft)}
+  .day .cols{display:flex;gap:3px;align-items:flex-end;height:100%;width:100%;justify-content:center}
+  .day .col{width:40%;max-width:18px;border-radius:6px 6px 2px 2px;min-height:3px;transition:height .6s cubic-bezier(.3,1.2,.6,1)}
+  .legend{display:flex;gap:14px;font-size:14px;font-weight:700;color:var(--soft);margin-bottom:4px}
+  .legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;margin-right:5px;vertical-align:-1px;background:var(--c)}
+  .note{margin-top:22px;font-size:14px;font-weight:600;color:#1d5a7a;background:rgba(255,255,255,.7);border-radius:18px;padding:12px 16px}
+  .status{font-weight:700;color:#1d5a7a;margin-top:10px;min-height:1.4em}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icons/icon-192.png" alt="">
+    <div><h1>Statistik Jom Arab!</h1><p>Kiraan tanpa nama — tiada data peribadi pemain</p></div>
+    <div class="sp"></div>
+    <button id="reload">🔄 Muat semula</button>
+  </header>
+  <div class="status" id="status">Memuatkan…</div>
+
+  <div class="grid" id="summary"></div>
+
+  <div class="two">
+    <section>
+      <h2>📱 Jenis peranti</h2>
+      <div class="card" id="devices"></div>
+    </section>
+    <section>
+      <h2>📅 7 hari lepas</h2>
+      <div class="card">
+        <div class="legend"><span style="--c:var(--sky)">Dibuka</span><span style="--c:var(--peach)">Level dimain</span></div>
+        <div class="days" id="days"></div>
+      </div>
+    </section>
+  </div>
+
+  <h2>🏝️ Topik paling popular</h2>
+  <div class="card" id="topics"></div>
+
+  <div class="note">
+    Game hanya menghantar "tambah 1" pada kaunter umum — tiada nama, skor peribadi atau alamat disimpan.
+    "Peranti baru" dikira sekali bagi setiap fon / tablet / PC (jika data pelayar dipadam, ia dikira semula).
+    Kiraan dibuat semasa ada internet; jika dimain tanpa internet, kiraan dihantar bila talian kembali.
+  </div>
+</main>
+
+<script src="js/data.js"></script>
+<script>
+const API = 'https://abacus.jasoncameron.dev', NS = 'jomarab-k7q2m9' + (new URLSearchParams(location.search).has('dev') ? '-dev' : '');
+const $ = id => document.getElementById(id);
+const fmt = n => n.toLocaleString('ms-MY');
+const ymd = d => `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+const DAYS = [...Array(7)].map((_, i) => { const d = new Date(); d.setDate(d.getDate() - (6 - i)); return d; });
+const DNAMES = ['Ahd', 'Isn', 'Sel', 'Rab', 'Kha', 'Jum', 'Sab'];
+
+const SUMMARY = [
+  ['peranti-baru', '📲', 'Peranti', 'fon / tablet / PC yang pernah buka game'],
+  ['buka', '🚪', 'Kali dibuka', 'jumlah sesi'],
+  ['pasang', '⬇️', 'Dipasang', 'ke skrin utama (Android / PC)'],
+  ['buka-app', '📱', 'Dibuka dari app', 'sesi dari ikon skrin utama'],
+  ['pemain-baru', '🙋', 'Pemain didaftar', 'profil pemain baru'],
+  ['main', '🎮', 'Level dimain', 'jumlah permainan'],
+  ['menang', '⭐', 'Level lulus', ''],
+  ['kalah', '💪', 'Cuba lagi', 'kehabisan nyawa']
+];
+const DEVICES = [['peranti-fon', '📱 Fon', 'var(--mint)'], ['peranti-tablet', '📲 Tablet', 'var(--grape)'], ['peranti-pc', '💻 PC', 'var(--peach)']];
+
+const vals = {};
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+async function get(key) {
+  for (let t = 0; t < 3; t++) {
+    try {
+      const r = await fetch(`${API}/get/${NS}/${encodeURIComponent(key)}`, { cache: 'no-store' });
+      if (r.status === 404) return 0;
+      if (r.status === 429) { await sleep(10500); continue; }
+      const j = await r.json(); return j.value || 0;
+    } catch (e) { await sleep(1500); }
+  }
+  return null;
+}
+/* had servis: ~30 permintaan / 10 saat — muat berkumpulan */
+async function loadKeys(keys, onEach) {
+  for (let i = 0; i < keys.length; i += 24) {
+    if (i) { $('status').textContent = 'Memuatkan lagi… (tunggu sekejap)'; await sleep(10500); }
+    await Promise.all(keys.slice(i, i + 24).map(async k => { vals[k] = await get(k); onEach(); }));
+  }
+}
+
+function render() {
+  const v = k => vals[k] ?? 0;
+  $('summary').innerHTML = SUMMARY.map(([k, ico, t, sub]) =>
+    `<div class="card stat"><div class="ico">${ico}</div><b>${vals[k] == null ? '…' : fmt(v(k))}</b><small>${t}</small>${sub ? `<i>${sub}</i>` : ''}</div>`).join('');
+
+  const dMax = Math.max(1, ...DEVICES.map(([k]) => v(k)));
+  $('devices').innerHTML = DEVICES.map(([k, l, c]) =>
+    `<div class="row"><span>${l}</span><div class="bar"><i style="width:${v(k) / dMax * 100}%;background:${c}"></i></div><span class="n">${fmt(v(k))}</span></div>`).join('');
+
+  const keysB = DAYS.map(d => 'buka-' + ymd(d)), keysM = DAYS.map(d => 'main-' + ymd(d));
+  const yMax = Math.max(1, ...keysB.map(v), ...keysM.map(v));
+  $('days').innerHTML = DAYS.map((d, i) =>
+    `<div class="day"><div class="cols">
+       <div class="col" title="Dibuka: ${v(keysB[i])}" style="height:${v(keysB[i]) / yMax * 100}%;background:var(--sky)"></div>
+       <div class="col" title="Dimain: ${v(keysM[i])}" style="height:${v(keysM[i]) / yMax * 100}%;background:var(--peach)"></div>
+     </div><span>${i === 6 ? 'Hari ini' : DNAMES[d.getDay()]}</span></div>`).join('');
+
+  const tops = CATS.map(c => [c, v('topik-' + c.id)]).sort((a, b) => b[1] - a[1]);
+  const tMax = Math.max(1, ...tops.map(t => t[1]));
+  $('topics').innerHTML = tops.map(([c, n]) =>
+    `<div class="row"><span>${c.emoji} ${c.name}</span><div class="bar"><i style="width:${n / tMax * 100}%;background:var(--${c.color === 'sun' ? 'peach' : c.color === 'pink' ? 'coral' : c.color})"></i></div><span class="n">${fmt(n)}</span></div>`).join('');
+}
+
+async function load() {
+  $('reload').disabled = true; $('status').textContent = 'Memuatkan…';
+  Object.keys(vals).forEach(k => delete vals[k]);
+  render();
+  const keys = [
+    ...SUMMARY.map(s => s[0]), ...DEVICES.map(d => d[0]),
+    ...DAYS.map(d => 'buka-' + ymd(d)), ...DAYS.map(d => 'main-' + ymd(d)),
+    ...CATS.map(c => 'topik-' + c.id)
+  ];
+  let raf = 0;
+  await loadKeys(keys, () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(render); });
+  render();
+  const failed = keys.filter(k => vals[k] == null).length;
+  $('status').textContent = failed ? `⚠️ ${failed} kiraan gagal dimuat — semak internet & tekan Muat semula`
+    : `Dikemas kini ${new Date().toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit' })}`;
+  $('reload').disabled = false;
+}
+$('reload').onclick = load;
+load();
+</script>
+</body>
+</html>

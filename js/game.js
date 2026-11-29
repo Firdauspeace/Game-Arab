@@ -85,6 +85,7 @@ function createPlayer() {
   if (db.players.some(p => p.name.toLowerCase() === name.toLowerCase())) { toast('Nama ini sudah ada — pilih dari senarai 👆'); return; }
   const p = { id: Date.now().toString(36), name, avatar: pickedAv, prog: {}, games: 0, bestCombo: 0, last: null, seen: Date.now() };
   db.players.push(p); $('name').value = '';
+  Track.hit('pemain-baru');
   selectPlayer(p.id);
 }
 function selectPlayer(id) {
@@ -230,6 +231,7 @@ function startLevel(L) {
   $('g-lvl').textContent = `${cat.emoji} Level ${L}`;
   $('g-score').textContent = '0';
   $('g-combo').hidden = true;
+  Track.hit('main', 'main-' + Track.today(), 'topik-' + cat.id);
   go('game');
   renderQ();
 }
@@ -371,6 +373,7 @@ function finish() {
   if (!failed) p.prog[cat.id][L] = { s: Math.max(prev ? prev.s : 0, stars), sc: Math.max(prev ? prev.sc : 0, state.score) };
   p.games = (p.games || 0) + 1; p.bestCombo = Math.max(p.bestCombo || 0, state.bestCombo); p.last = cat.id;
   persist();
+  Track.hit(failed ? 'kalah' : 'menang');
   $('bar').style.width = '100%';
 
   const allDone = catDone(p, cat) === LEVELS_PER_CAT && L === LEVELS_PER_CAT && !failed;
@@ -517,7 +520,7 @@ $('btn-install').onclick = async () => {
   await installEvt.userChoice.catch(() => {});
   installEvt = null; $('btn-install').hidden = true;
 };
-window.addEventListener('appinstalled', () => { $('btn-install').hidden = true; toast('📲 Jom Arab! dipasang di telefon'); });
+window.addEventListener('appinstalled', () => { Track.hit('pasang'); $('btn-install').hidden = true; toast('📲 Jom Arab! dipasang di telefon'); });
 
 /* ---------------- papan kekunci (PC) ----------------
    1–4 / A–D pilih jawapan · Enter teruskan · Esc keluar / tutup */

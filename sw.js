@@ -1,15 +1,16 @@
 /* Service worker — simpan game dalam telefon supaya boleh main tanpa internet.
    Tukar VERSION setiap kali fail game dikemas kini. */
-const VERSION = 'jom-arab-v10';
+const VERSION = 'jom-arab-v12';
 const SHELL = [
   './',
   'index.html',
   'manifest.webmanifest',
-  'css/style.css?v=9',
-  'js/data.js?v=9',
-  'js/music.js?v=9',
-  'js/world3d.js?v=10',
-  'js/game.js?v=9',
+  'css/style.css?v=10',
+  'js/data.js?v=10',
+  'js/music.js?v=10',
+  'js/world3d.js?v=11',
+  'js/track.js?v=11',
+  'js/game.js?v=10',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'
@@ -30,6 +31,8 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
+  // kiraan statistik mesti sentiasa terus ke internet, jangan simpan
+  if (new URL(req.url).hostname.includes('abacus')) return;
 
   // Halaman utama: cuba internet dulu (dapat versi terbaru), jika tiada guna simpanan
   if (req.mode === 'navigate') {
